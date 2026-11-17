@@ -12,8 +12,6 @@ dist/
 build/
 
 # Environment files
-.env
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
@@ -38,7 +36,6 @@ coverage/
 *.sln
 *.sw?
 .idea/
-.vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
 
@@ -50,3 +47,4 @@ generated/
 # PDF reports
 reports/generated/
 uploads/
+config.bat

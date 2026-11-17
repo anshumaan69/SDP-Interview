@@ -4,8 +4,8 @@
   "private": true,
   "description": "AI Interview Preparation Platform",
   "scripts": {
-    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
-    "build": "pnpm --filter \"@sdp/shared\" build && pnpm --filter \"@sdp/api\" build && pnpm --filter \"@sdp/web\" build",
+    "dev": "node init && pnpm --parallel --filter \"./apps/*\" dev",
+    "build": "node init && pnpm --filter \"@sdp/shared\" build && pnpm --filter \"@sdp/api\" build && pnpm --filter \"@sdp/web\" build",
     "test": "pnpm --recursive test",
     "lint": "pnpm --recursive lint",
     "typecheck": "pnpm --recursive typecheck",
