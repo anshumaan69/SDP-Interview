@@ -376,7 +376,7 @@ export class AuthService {
       },
     });
 
-    const resetUrl = `http://localhost:3000/reset-password?token=${resetToken}`;
+    const resetUrl = `${env.CORS_ORIGIN}/reset-password?token=${resetToken}`;
 
     await emailProvider.sendEmail({
       to: email,

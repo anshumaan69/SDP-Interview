@@ -211,8 +211,16 @@ export class InterviewService {
     });
 
     // Execute evaluation and pre-generation asynchronously or in-process
-    this.processAnswerEvaluation(sessionId, sessionQuestion.id, answer.id).catch((err) => {
+    this.processAnswerEvaluation(sessionId, sessionQuestion.id, answer.id).catch(async (err) => {
       console.error("Evaluation process error:", err);
+      try {
+        await prisma.answer.update({
+          where: { id: answer.id },
+          data: { evalStatus: EvalStatus.FAILED },
+        });
+      } catch {
+        // ignore secondary DB error
+      }
     });
 
     return {

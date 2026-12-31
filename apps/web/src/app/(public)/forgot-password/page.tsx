@@ -32,9 +32,9 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-100 p-8">
+      <div className="max-w-md w-full bg-white rounded-2xl shadow-xs border border-slate-100 p-8">
         <div className="text-center mb-6">
-          <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-3">
             <KeyRound className="w-5 h-5" />
           </div>
           <h2 className="text-2xl font-bold text-slate-900">Forgot Password</h2>
@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
             <p className="text-xs text-emerald-700 mt-1">Please check your spam folder as well.</p>
             <Link
               href="/login"
-              className="inline-block mt-4 text-xs font-semibold text-brand-600 hover:underline"
+              className="inline-block mt-4 text-xs font-semibold text-emerald-700 hover:underline"
             >
               Back to Login
             </Link>
@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   placeholder="candidate@example.com"
                 />
               </div>
@@ -79,7 +79,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-md shadow-brand-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl shadow-md shadow-emerald-700/15 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? "Sending..." : "Send Reset Link"}
                 <ArrowRight className="w-4 h-4" />
@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
 
             <p className="mt-6 text-center text-sm text-slate-500">
               Remembered your password?{" "}
-              <Link href="/login" className="text-brand-600 font-semibold hover:underline">
+              <Link href="/login" className="text-emerald-700 font-semibold hover:underline">
                 Back to Login
               </Link>
             </p>

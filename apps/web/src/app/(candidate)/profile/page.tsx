@@ -150,7 +150,7 @@ export default function ProfilePage() {
       {/* Main Profile Info */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
         <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
-          <User className="w-5 h-5 text-brand-600" />
+          <User className="w-5 h-5 text-emerald-700" />
           Candidate Information
         </h2>
 
@@ -164,7 +164,7 @@ export default function ProfilePage() {
                 type="text"
                 value={profileForm.name}
                 onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
@@ -188,7 +188,7 @@ export default function ProfilePage() {
                 type="text"
                 value={profileForm.targetRole}
                 onChange={(e) => setProfileForm({ ...profileForm, targetRole: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
@@ -201,7 +201,7 @@ export default function ProfilePage() {
                 onChange={(e) =>
                   setProfileForm({ ...profileForm, experienceLevel: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
               >
                 <option value="FRESHER">Fresher</option>
                 <option value="0_1_YEARS">0 - 1 Years</option>
@@ -219,13 +219,13 @@ export default function ProfilePage() {
               {skills.map((s) => (
                 <span
                   key={s}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-medium border border-brand-200"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200"
                 >
                   {s}
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(s)}
-                    className="text-brand-500 hover:text-brand-700"
+                    className="text-emerald-600 hover:text-emerald-800"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -254,7 +254,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={saveLoading}
-            className="mt-4 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shadow-sm text-sm flex items-center gap-2"
+            className="mt-4 px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg shadow-sm text-sm flex items-center gap-2"
           >
             <Save className="w-4 h-4" />
             {saveLoading ? "Saving..." : "Save Profile"}
@@ -281,7 +281,7 @@ export default function ProfilePage() {
               onChange={(e) =>
                 setPasswordForm({ ...passwordForm, oldPassword: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
@@ -296,7 +296,7 @@ export default function ProfilePage() {
               onChange={(e) =>
                 setPasswordForm({ ...passwordForm, newPassword: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 

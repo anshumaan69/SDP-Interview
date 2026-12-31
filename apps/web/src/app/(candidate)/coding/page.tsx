@@ -73,6 +73,8 @@ function CodingContent() {
         limit: String(limit),
         ...(selectedTopic ? { topic: selectedTopic } : {}),
         ...(selectedDifficulty ? { difficulty: selectedDifficulty } : {}),
+        ...(statusFilter ? { status: statusFilter } : {}),
+        ...(searchQuery.trim() ? { q: searchQuery.trim() } : {}),
       });
 
       const res = await apiClient<{
@@ -80,30 +82,18 @@ function CodingContent() {
         meta: { total: number };
       }>(`/coding/problems?${query.toString()}`);
 
-      let items = res.data || [];
-      if (statusFilter === "solved") {
-        items = items.filter((p) => p.isSolved);
-      } else if (statusFilter === "unsolved") {
-        items = items.filter((p) => !p.isSolved);
-      }
-
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        items = items.filter(
-          (p) =>
-            p.title.toLowerCase().includes(q) ||
-            p.topic.toLowerCase().includes(q)
-        );
-      }
-
-      setProblems(items);
+      setProblems(res.data || []);
       setTotal(res.meta.total);
     } catch (err: any) {
+      if (err.status === 401) {
+        router.push("/login");
+        return;
+      }
       setError(err.message || "Failed to load coding problems");
     } finally {
       setLoading(false);
     }
-  }, [page, limit, selectedTopic, selectedDifficulty, statusFilter, searchQuery]);
+  }, [page, limit, selectedTopic, selectedDifficulty, statusFilter, searchQuery, router]);
 
   useEffect(() => {
     fetchProblems();

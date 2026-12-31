@@ -183,16 +183,19 @@ export class CodeRunnerService {
         // Compile C++
         const compileRes = await this.executeProcess("g++", ["-O2", srcPath, "-o", scriptPath], "", 5000);
         if (compileRes.exitCode !== 0) {
+          const friendlyError = compileRes.stderr?.includes("ENOENT")
+            ? "C++ compiler (g++) is not available in this sandbox environment. Please use Python or Java, or configure Judge0."
+            : compileRes.stderr || "Compilation failed";
           return {
             passedCount: 0,
             total: cases.length,
-            compileError: compileRes.stderr || "Compilation failed",
+            compileError: friendlyError,
             results: cases.map((tc, idx) => ({
               caseNo: idx + 1,
               visible: !tc.isHidden,
               verdict: CodingVerdict.COMPILE_ERROR,
               runtimeMs: 0,
-              stderr: !tc.isHidden ? compileRes.stderr : undefined,
+              stderr: !tc.isHidden ? friendlyError : undefined,
             })),
           };
         }

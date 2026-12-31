@@ -53,7 +53,7 @@ export default function HistoryDetailPage() {
   return (
     <div className="max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
-      <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="bg-white rounded-xl p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-semibold mb-3">
             <History className="w-3.5 h-3.5 text-indigo-600" />
@@ -190,7 +190,7 @@ export default function HistoryDetailPage() {
                         Skipped (0)
                       </span>
                     ) : (
-                      <span className="font-bold text-sm text-brand-600">
+                      <span className="font-bold text-sm text-emerald-700">
                         {q.scores?.overall || 0} / 10
                       </span>
                     )}
@@ -249,7 +249,7 @@ export default function HistoryDetailPage() {
         </Link>
         <Link
           href="/dashboard"
-          className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-semibold"
+          className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-sm font-semibold"
         >
           Candidate Dashboard
         </Link>

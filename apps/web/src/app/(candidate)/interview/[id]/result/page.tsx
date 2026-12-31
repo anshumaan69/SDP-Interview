@@ -80,7 +80,7 @@ export default function InterviewResultPage() {
   if (loading || result?.resultStatus === "GENERATING") {
     return (
       <div className="max-w-4xl mx-auto py-20 px-4 text-center space-y-4">
-        <div className="w-12 h-12 border-4 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="w-12 h-12 border-4 border-emerald-700 border-t-transparent rounded-full animate-spin mx-auto" />
         <h2 className="text-xl font-bold text-slate-900">Synthesizing Session Performance...</h2>
         <p className="text-sm text-slate-500">
           Calculating criteria averages, strengths, weak areas, and actionable recommendations.
@@ -92,7 +92,7 @@ export default function InterviewResultPage() {
   return (
     <div className="max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
-      <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="bg-white rounded-xl p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -133,7 +133,7 @@ export default function InterviewResultPage() {
           </p>
           <div className="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
             <div
-              className="bg-brand-600 h-full"
+              className="bg-emerald-700 h-full"
               style={{ width: `${(result?.criteriaAverages.relevance || 0) * 10}%` }}
             />
           </div>
@@ -255,7 +255,7 @@ export default function InterviewResultPage() {
                         Skipped (0)
                       </span>
                     ) : (
-                      <span className="font-bold text-sm text-brand-600">
+                      <span className="font-bold text-sm text-emerald-700">
                         {q.scores?.overall || 0} / 10
                       </span>
                     )}
@@ -318,7 +318,7 @@ export default function InterviewResultPage() {
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <Link
             href="/interview/new"
-            className="w-full sm:w-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-semibold shadow-md flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-sm font-semibold shadow-md flex items-center justify-center gap-2"
           >
             <RotateCw className="w-4 h-4" /> Start Another Interview
           </Link>

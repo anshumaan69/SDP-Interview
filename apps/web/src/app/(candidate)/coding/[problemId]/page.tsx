@@ -290,7 +290,7 @@ function ProblemWorkspace() {
         </p>
         <Link
           href="/coding"
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 text-white font-medium rounded-lg hover:bg-brand-700"
+          className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-700 text-white font-medium rounded-lg hover:bg-emerald-800"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Problem Bank
@@ -341,7 +341,7 @@ function ProblemWorkspace() {
             onChange={(e) =>
               handleLanguageChange(e.target.value as "python" | "java" | "cpp")
             }
-            className="text-xs px-3 py-1.5 bg-gray-50 border border-gray-300 rounded-lg font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="text-xs px-3 py-1.5 bg-gray-50 border border-gray-300 rounded-lg font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
             <option value="python">Python 3</option>
             <option value="java">Java 17</option>
@@ -368,7 +368,7 @@ function ProblemWorkspace() {
           <button
             onClick={handleSubmitCode}
             disabled={running || submitting}
-            className="flex items-center gap-1.5 px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-95 disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-95 disabled:opacity-50"
           >
             <Send className="w-3.5 h-3.5" />
             {submitting ? "Submitting..." : "Submit"}
@@ -392,7 +392,7 @@ function ProblemWorkspace() {
               onClick={() => setActiveLeftTab("description")}
               className={`py-3 px-4 text-xs font-semibold border-b-2 flex items-center gap-2 transition-colors ${
                 activeLeftTab === "description"
-                  ? "border-brand-600 text-brand-600"
+                  ? "border-emerald-700 text-emerald-700"
                   : "border-transparent text-gray-500 hover:text-gray-800"
               }`}
             >
@@ -403,7 +403,7 @@ function ProblemWorkspace() {
               onClick={() => setActiveLeftTab("submissions")}
               className={`py-3 px-4 text-xs font-semibold border-b-2 flex items-center gap-2 transition-colors ${
                 activeLeftTab === "submissions"
-                  ? "border-brand-600 text-brand-600"
+                  ? "border-emerald-700 text-emerald-700"
                   : "border-transparent text-gray-500 hover:text-gray-800"
               }`}
             >
@@ -535,7 +535,7 @@ function ProblemWorkspace() {
               onChange={(e) => setCode(e.target.value)}
               onKeyDown={handleKeyDown}
               spellCheck={false}
-              className="flex-1 w-full bg-gray-950 text-gray-100 font-mono text-xs leading-relaxed p-4 resize-none focus:outline-none focus:ring-0 border-none selection:bg-brand-900 selection:text-brand-100"
+              className="flex-1 w-full bg-gray-950 text-gray-100 font-mono text-xs leading-relaxed p-4 resize-none focus:outline-none focus:ring-0 border-none selection:bg-emerald-900 selection:text-emerald-100"
               placeholder={`Write your ${language} solution here...`}
             />
           </div>
@@ -549,7 +549,7 @@ function ProblemWorkspace() {
                   onClick={() => setActiveBottomTab("cases")}
                   className={`py-2 px-3 text-xs font-semibold border-b-2 transition-colors ${
                     activeBottomTab === "cases"
-                      ? "border-brand-500 text-brand-400"
+                      ? "border-emerald-500 text-emerald-400"
                       : "border-transparent text-gray-400 hover:text-gray-200"
                   }`}
                 >
@@ -559,7 +559,7 @@ function ProblemWorkspace() {
                   onClick={() => setActiveBottomTab("custom")}
                   className={`py-2 px-3 text-xs font-semibold border-b-2 transition-colors ${
                     activeBottomTab === "custom"
-                      ? "border-brand-500 text-brand-400"
+                      ? "border-emerald-500 text-emerald-400"
                       : "border-transparent text-gray-400 hover:text-gray-200"
                   }`}
                 >
@@ -569,7 +569,7 @@ function ProblemWorkspace() {
                   onClick={() => setActiveBottomTab("results")}
                   className={`py-2 px-3 text-xs font-semibold border-b-2 transition-colors ${
                     activeBottomTab === "results"
-                      ? "border-brand-500 text-brand-400"
+                      ? "border-emerald-500 text-emerald-400"
                       : "border-transparent text-gray-400 hover:text-gray-200"
                   }`}
                 >
@@ -637,7 +637,7 @@ function ProblemWorkspace() {
                     value={customInput}
                     onChange={(e) => setCustomInput(e.target.value)}
                     placeholder="Enter custom input here..."
-                    className="flex-1 w-full bg-gray-950 p-3 rounded border border-gray-800 text-gray-200 font-mono text-xs focus:outline-none focus:border-brand-500 resize-none"
+                    className="flex-1 w-full bg-gray-950 p-3 rounded border border-gray-800 text-gray-200 font-mono text-xs focus:outline-none focus:border-emerald-500 resize-none"
                   />
                 </div>
               )}

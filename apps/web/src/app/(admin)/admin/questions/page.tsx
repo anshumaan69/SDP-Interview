@@ -14,7 +14,7 @@ import {
   X,
   CheckCircle2,
 } from "lucide-react";
-import { apiClient } from "../../../../lib/api";
+import { apiClient, apiDownload, apiUpload } from "../../../../lib/api";
 import { ErrorAlert } from "../../../../components/ui/ErrorAlert";
 import { useToast } from "../../../../components/ui/Toast";
 
@@ -136,8 +136,12 @@ function QuestionBankContent() {
     }
   };
 
-  const handleDownloadTemplate = () => {
-    window.open(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001/api/v1"}/admin/questions/bulk/template`, "_blank");
+  const handleDownloadTemplate = async () => {
+    try {
+      await apiDownload("/admin/questions/bulk/template", "question_template.csv");
+    } catch (err: any) {
+      setError(err.message || "Failed to download template");
+    }
   };
 
   const handleBulkUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -148,18 +152,9 @@ function QuestionBankContent() {
     formData.append("file", file);
 
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4001/api/v1"}/admin/questions/bulk`,
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("sdp_access_token")}`,
-          },
-          body: formData,
-        }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || "Upload failed");
+      const data = await apiUpload<{
+        data: { total: number; inserted: number; failed: Array<{ row: number; reason: string }> };
+      }>("/admin/questions/bulk", formData);
       setBulkResult(data.data);
       success(`Bulk upload processed: ${data.data.inserted} added.`);
       fetchQuestions();
@@ -190,7 +185,7 @@ function QuestionBankContent() {
               });
               setShowAddModal(true);
             }}
-            className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold flex items-center gap-1.5 shadow-sm"
+            className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-sm font-semibold flex items-center gap-1.5 shadow-sm"
           >
             <Plus className="w-4 h-4" /> Add Question
           </button>
@@ -214,7 +209,7 @@ function QuestionBankContent() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search questions..."
-            className="w-full pl-9 pr-3 py-2 border rounded-lg text-sm focus:ring-brand-500"
+            className="w-full pl-9 pr-3 py-2 border rounded-lg text-sm focus:ring-emerald-500"
           />
         </div>
 
@@ -462,7 +457,7 @@ function QuestionBankContent() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold"
+                  className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-sm font-semibold"
                 >
                   Save Question
                 </button>
@@ -496,7 +491,7 @@ function QuestionBankContent() {
 
             <button
               onClick={handleDownloadTemplate}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline"
             >
               <Download className="w-3.5 h-3.5" /> Download CSV Template
             </button>
@@ -506,7 +501,7 @@ function QuestionBankContent() {
                 type="file"
                 accept=".csv"
                 onChange={handleBulkUpload}
-                className="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100"
+                className="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100"
               />
             </div>
 

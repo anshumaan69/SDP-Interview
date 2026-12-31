@@ -15,7 +15,7 @@ import {
   X,
   History,
 } from "lucide-react";
-import { apiClient, setAccessToken } from "../lib/api";
+import { apiClient, getAccessToken, setAccessToken } from "../lib/api";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -30,6 +30,11 @@ export function Navbar() {
 
   useEffect(() => {
     async function loadUser() {
+      const token = getAccessToken();
+      if (!token) {
+        setCurrentUser(null);
+        return;
+      }
       try {
         const res = await apiClient<{ data: { id: string; name: string; email: string; role: string } }>(
           "/me"

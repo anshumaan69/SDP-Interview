@@ -28,12 +28,16 @@ router.get("/problems", async (req: Request, res: Response, next: NextFunction) 
   try {
     const topic = req.query.topic as string | undefined;
     const difficulty = req.query.difficulty as string | undefined;
+    const status = req.query.status as string | undefined;
+    const q = req.query.q as string | undefined;
     const page = req.query.page ? parseInt(req.query.page as string, 10) : 1;
     const limit = req.query.limit ? parseInt(req.query.limit as string, 10) : 20;
 
     const result = await codingService.getProblems(req.user!.id, {
       topic,
       difficulty,
+      status,
+      q,
       page,
       limit,
     });

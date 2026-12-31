@@ -14,6 +14,8 @@ import {
   ArrowRight,
   AlertCircle,
   HelpCircle,
+  Mic,
+  MicOff,
 } from "lucide-react";
 import { apiClient } from "@/lib/api";
 import { ErrorAlert } from "@/components/ui/ErrorAlert";
@@ -77,6 +79,48 @@ export default function InterviewRoomPage() {
   // Timer
   const [countdown, setCountdown] = useState<number | null>(null);
   const isPaused = session?.status === "PAUSED";
+
+  // Voice Dictation (Web Speech API)
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef<any>(null);
+  const speechSupported =
+    typeof window !== "undefined" &&
+    ("SpeechRecognition" in window || "webkitSpeechRecognition" in window);
+
+  const toggleVoiceDictation = () => {
+    if (!speechSupported) return;
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+      return;
+    }
+
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.lang = "en-US";
+
+    recognition.onresult = (event: any) => {
+      let transcript = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript + " ";
+      }
+      setAnswerText((prev) => (prev ? `${prev} ${transcript.trim()}` : transcript.trim()).slice(0, 2000));
+    };
+
+    recognition.onerror = () => {
+      setIsListening(false);
+    };
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsListening(true);
+  };
 
   // Modals
   const [showSkipModal, setShowSkipModal] = useState(false);
@@ -179,6 +223,10 @@ export default function InterviewRoomPage() {
           clearInterval(interval);
           setEvaluation(res.data);
           setIsEvaluating(false);
+        } else if (res.data.evalStatus === "FAILED") {
+          clearInterval(interval);
+          setIsEvaluating(false);
+          setError("Evaluation failed due to a temporary error. You may skip or retry.");
         } else if (Date.now() - startTime > 35000) {
           // Timeout after 35s
           clearInterval(interval);
@@ -342,7 +390,7 @@ export default function InterviewRoomPage() {
         {/* Progress Bar */}
         <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
           <div
-            className="h-full bg-brand-600 transition-all duration-300"
+            className="h-full bg-emerald-700 transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -396,26 +444,51 @@ export default function InterviewRoomPage() {
             value={answerText}
             onChange={(e) => setAnswerText(e.target.value)}
             placeholder="Structure your answer clearly. Explain your technical reasoning, constraints considered, and real-world trade-offs..."
-            className="w-full p-4 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:bg-slate-50 disabled:text-slate-500 font-sans"
+            className="w-full p-4 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:bg-slate-50 disabled:text-slate-500 font-sans"
           />
         </div>
 
         {/* Actions before submit */}
         {!evaluation && !isEvaluating && (
-          <div className="flex items-center justify-between pt-2">
-            <button
-              type="button"
-              onClick={() => setShowSkipModal(true)}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1.5"
-            >
-              <SkipForward className="w-4 h-4" /> Skip Question
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setShowSkipModal(true)}
+                className="text-xs font-semibold text-slate-500 hover:text-slate-700 flex items-center gap-1.5"
+              >
+                <SkipForward className="w-4 h-4" /> Skip Question
+              </button>
+
+              {speechSupported && (
+                <button
+                  type="button"
+                  onClick={toggleVoiceDictation}
+                  disabled={isPaused}
+                  className={`text-xs font-semibold px-3 py-1.5 rounded-lg border flex items-center gap-1.5 transition-colors ${
+                    isListening
+                      ? "bg-rose-50 border-rose-200 text-rose-700 animate-pulse"
+                      : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  {isListening ? (
+                    <>
+                      <MicOff className="w-3.5 h-3.5" /> Stop Dictation
+                    </>
+                  ) : (
+                    <>
+                      <Mic className="w-3.5 h-3.5" /> Voice Dictate
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
 
             <button
               type="button"
               onClick={handleSubmitAnswer}
               disabled={isSubmitting || !answerText.trim() || isPaused}
-              className="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-md shadow-brand-500/20 text-sm flex items-center gap-2 disabled:opacity-50"
+              className="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl shadow-xs text-sm flex items-center gap-2 disabled:opacity-50"
             >
               <span>Submit Answer</span>
               <Send className="w-4 h-4" />
@@ -425,12 +498,12 @@ export default function InterviewRoomPage() {
 
         {/* Evaluating State */}
         {isEvaluating && (
-          <div className="p-6 rounded-xl bg-indigo-50/50 border border-indigo-100 text-center space-y-3">
-            <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-sm font-semibold text-indigo-900">
+          <div className="p-6 rounded-xl bg-emerald-50/50 border border-emerald-200 text-center space-y-3">
+            <div className="w-8 h-8 border-3 border-emerald-700 border-t-transparent rounded-full animate-spin mx-auto" />
+            <p className="text-sm font-semibold text-emerald-950">
               Evaluating your response against the interview rubric...
             </p>
-            <p className="text-xs text-indigo-600">
+            <p className="text-xs text-emerald-700">
               Analyzing relevance, technical correctness, clarity, and completeness.
             </p>
           </div>
@@ -442,19 +515,19 @@ export default function InterviewRoomPage() {
             <div className="flex items-center justify-between pb-4 border-b border-slate-200">
               <div>
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-brand-600" />
+                  <Sparkles className="w-4 h-4 text-emerald-700" />
                   Answer Evaluation
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Next question difficulty dynamically adapted to:{" "}
-                  <span className="font-semibold text-brand-700">
+                  <span className="font-semibold text-emerald-800">
                     {evaluation.nextDifficulty}
                   </span>
                 </p>
               </div>
 
               <div className="text-right">
-                <span className="text-2xl font-black text-brand-600">
+                <span className="text-2xl font-black text-emerald-700">
                   {evaluation.scores.overall}
                 </span>
                 <span className="text-xs text-slate-400"> / 10</span>
@@ -529,7 +602,7 @@ export default function InterviewRoomPage() {
             <div className="flex justify-end pt-2">
               <button
                 onClick={handleNextQuestion}
-                className="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-sm flex items-center gap-2 shadow-md"
+                className="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl text-sm flex items-center gap-2 shadow-md"
               >
                 <span>{evaluation.isLast ? "Finish & View Results" : "Next Question"}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -542,7 +615,7 @@ export default function InterviewRoomPage() {
       {/* Skip Confirmation Modal */}
       {showSkipModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-6 space-y-4">
+          <div className="max-w-md w-full bg-white rounded-2xl shadow-xs p-6 space-y-4">
             <h3 className="text-base font-bold text-slate-900">Skip this question?</h3>
             <p className="text-sm text-slate-600">
               Skipping will record a score of 0 for this question. Per scoring rules, skipped
@@ -569,7 +642,7 @@ export default function InterviewRoomPage() {
       {/* End Early Confirmation Modal */}
       {showEndModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-6 space-y-4">
+          <div className="max-w-md w-full bg-white rounded-2xl shadow-xs p-6 space-y-4">
             <h3 className="text-base font-bold text-slate-900">End interview early?</h3>
             <p className="text-sm text-slate-600">
               Your answers submitted so far will be evaluated and summarized into a performance report.

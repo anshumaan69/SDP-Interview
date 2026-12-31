@@ -82,9 +82,9 @@ export default function NewInterviewPage() {
 
   return (
     <div className="max-w-2xl mx-auto py-12 px-4 sm:px-6">
-      <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 sm:p-10">
+      <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-8 sm:p-10">
         <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
             <Sparkles className="w-6 h-6" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -106,7 +106,7 @@ export default function NewInterviewPage() {
             <select
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 bg-white"
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 bg-white"
             >
               {metaRoles.map((r) => (
                 <option key={r} value={r}>
@@ -125,7 +125,7 @@ export default function NewInterviewPage() {
               <select
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 bg-white"
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 bg-white"
               >
                 <option value="TECHNICAL">Technical Architecture</option>
                 <option value="BEHAVIOURAL">Behavioural & Leadership</option>
@@ -141,7 +141,7 @@ export default function NewInterviewPage() {
               <select
                 value={form.difficulty}
                 onChange={(e) => setForm({ ...form, difficulty: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-500 bg-white"
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 bg-white"
               >
                 <option value="EASY">Easy</option>
                 <option value="MEDIUM">Medium (Recommended)</option>
@@ -159,7 +159,7 @@ export default function NewInterviewPage() {
               <label className="text-xs font-semibold text-slate-700 uppercase">
                 Number of Questions
               </label>
-              <span className="text-sm font-bold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-lg border border-brand-200">
+              <span className="text-sm font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">
                 {form.questionCount} Questions
               </span>
             </div>
@@ -169,7 +169,7 @@ export default function NewInterviewPage() {
               max="20"
               value={form.questionCount}
               onChange={(e) => setForm({ ...form, questionCount: Number(e.target.value) })}
-              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-700"
             />
             <div className="flex justify-between text-[11px] text-slate-400 mt-1">
               <span>5 (Quick)</span>
@@ -191,7 +191,7 @@ export default function NewInterviewPage() {
                 type="checkbox"
                 checked={form.hasTimer}
                 onChange={(e) => setForm({ ...form, hasTimer: e.target.checked })}
-                className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4"
+                className="rounded text-emerald-700 focus:ring-emerald-500 w-4 h-4"
               />
             </div>
 
@@ -220,7 +220,7 @@ export default function NewInterviewPage() {
               <p className="text-sm font-semibold text-slate-800">Interview Mode</p>
               <p className="text-xs text-slate-500">Voice interview mode is deferred to future scope</p>
             </div>
-            <span className="px-3 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-brand-600 shadow-sm">
+            <span className="px-3 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-emerald-700 shadow-sm">
               TEXT
             </span>
           </div>
@@ -228,7 +228,7 @@ export default function NewInterviewPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-2xl shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50 text-base"
+            className="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 disabled:opacity-50 text-sm"
           >
             {loading ? (
               <span className="flex items-center gap-2">

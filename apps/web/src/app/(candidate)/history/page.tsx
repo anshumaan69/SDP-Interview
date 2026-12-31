@@ -156,13 +156,13 @@ function HistoryContent() {
                         {s.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 font-bold text-brand-600">
+                    <td className="px-6 py-4 font-bold text-emerald-700">
                       {s.overallScore > 0 ? `${s.overallScore} / 10` : "-"}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <Link
                         href={`/history/${s.sessionId}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
                       >
                         <span>View Report</span>
                         <ChevronRight className="w-3.5 h-3.5" />

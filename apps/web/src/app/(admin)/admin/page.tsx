@@ -73,7 +73,7 @@ export default function AdminOverviewPage() {
                 {loading ? "..." : stats?.totalUsers}
               </h3>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
           </div>
@@ -132,18 +132,18 @@ export default function AdminOverviewPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
         <Link
           href="/admin/questions"
-          className="group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-brand-300 transition-all"
+          className="group p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all"
         >
-          <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
             <FileQuestion className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
+          <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
             Question Bank Manager
           </h3>
           <p className="text-sm text-slate-500 mt-1.5 leading-relaxed">
             Create, edit, deduplicate, and bulk CSV import interview questions.
           </p>
-          <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-brand-600">
+          <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-emerald-700">
             <span>Manage questions</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </div>

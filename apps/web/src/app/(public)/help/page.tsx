@@ -28,7 +28,7 @@ export default function HelpPage() {
   return (
     <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-10">
-        <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3">
+        <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-3">
           <HelpCircle className="w-6 h-6" />
         </div>
         <h1 className="text-3xl font-extrabold text-slate-900">Frequently Asked Questions</h1>

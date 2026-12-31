@@ -53,6 +53,8 @@ export class CodingService {
     params: {
       topic?: string;
       difficulty?: string;
+      status?: string;
+      q?: string;
       page?: number;
       limit?: number;
     }
@@ -64,8 +66,38 @@ export class CodingService {
     const where: any = {};
     if (params.topic) where.topic = params.topic;
     if (params.difficulty) where.difficulty = params.difficulty as Difficulty;
+    if (params.q && params.q.trim()) {
+      where.OR = [
+        { title: { contains: params.q.trim(), mode: "insensitive" } },
+        { topic: { contains: params.q.trim(), mode: "insensitive" } },
+      ];
+    }
 
-    const [total, problems, userAttempts] = await Promise.all([
+    const userAttempts = await prisma.codingAttempt.findMany({
+      where: { userId },
+      select: {
+        problemId: true,
+        status: true,
+      },
+    });
+
+    const solvedProblemIds = new Set<string>();
+    const attemptedCounts: Record<string, number> = {};
+
+    for (const att of userAttempts) {
+      attemptedCounts[att.problemId] = (attemptedCounts[att.problemId] || 0) + 1;
+      if (att.status === "PASSED") {
+        solvedProblemIds.add(att.problemId);
+      }
+    }
+
+    if (params.status === "solved") {
+      where.id = { in: Array.from(solvedProblemIds) };
+    } else if (params.status === "unsolved" && solvedProblemIds.size > 0) {
+      where.id = { notIn: Array.from(solvedProblemIds) };
+    }
+
+    const [total, problems] = await Promise.all([
       prisma.codingProblem.count({ where }),
       prisma.codingProblem.findMany({
         where,
@@ -81,24 +113,7 @@ export class CodingService {
           createdAt: true,
         },
       }),
-      prisma.codingAttempt.findMany({
-        where: { userId },
-        select: {
-          problemId: true,
-          status: true,
-        },
-      }),
     ]);
-
-    const solvedProblemIds = new Set<string>();
-    const attemptedCounts: Record<string, number> = {};
-
-    for (const att of userAttempts) {
-      attemptedCounts[att.problemId] = (attemptedCounts[att.problemId] || 0) + 1;
-      if (att.status === "PASSED") {
-        solvedProblemIds.add(att.problemId);
-      }
-    }
 
     const items = problems.map((p) => ({
       ...p,

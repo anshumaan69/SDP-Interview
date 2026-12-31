@@ -28,52 +28,69 @@ interface RequestOptions extends RequestInit {
   retryOn401?: boolean;
 }
 
-export async function apiClient<T>(
-  endpoint: string,
-  options: RequestOptions = {}
-): Promise<T> {
-  const { retryOn401 = true, headers = {}, ...rest } = options;
+async function refreshAccessToken(): Promise<string | null> {
+  try {
+    const refreshRes = await fetch(`${API_BASE_URL}/auth/refresh`, {
+      method: "POST",
+      credentials: "include",
+    });
+    if (refreshRes.ok) {
+      const refreshData = await refreshRes.json();
+      const newToken = refreshData.data?.accessToken;
+      if (newToken) {
+        setAccessToken(newToken);
+        return newToken;
+      }
+    }
+  } catch {
+    // Refresh failed
+  }
+  setAccessToken(null);
+  return null;
+}
 
-  const url = endpoint.startsWith("http")
+function resolveUrl(endpoint: string): string {
+  return endpoint.startsWith("http")
     ? endpoint
     : `${API_BASE_URL}${endpoint.startsWith("/") ? "" : "/"}${endpoint}`;
+}
 
+async function fetchWithAuth(
+  endpoint: string,
+  options: RequestOptions = {},
+  isFormData = false
+): Promise<Response> {
+  const { retryOn401 = true, headers = {}, ...rest } = options;
+  const url = resolveUrl(endpoint);
   const token = getAccessToken();
+
   const requestHeaders: Record<string, string> = {
-    "Content-Type": "application/json",
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(headers as Record<string, string>),
   };
 
   const response = await fetch(url, {
-    credentials: "include", // send httpOnly cookies (refresh token)
+    credentials: "include",
     headers: requestHeaders,
     ...rest,
   });
 
   if (response.status === 401 && retryOn401 && !endpoint.includes("/auth/refresh")) {
-    try {
-      const refreshRes = await fetch(`${API_BASE_URL}/auth/refresh`, {
-        method: "POST",
-        credentials: "include",
-      });
-
-      if (refreshRes.ok) {
-        const refreshData = await refreshRes.json();
-        const newToken = refreshData.data?.accessToken;
-        if (newToken) {
-          setAccessToken(newToken);
-          return apiClient<T>(endpoint, {
-            ...options,
-            retryOn401: false,
-          });
-        }
-      }
-    } catch (e) {
-      // Refresh failed
-      setAccessToken(null);
+    const newToken = await refreshAccessToken();
+    if (newToken) {
+      return fetchWithAuth(endpoint, { ...options, retryOn401: false }, isFormData);
     }
   }
+
+  return response;
+}
+
+export async function apiClient<T>(
+  endpoint: string,
+  options: RequestOptions = {}
+): Promise<T> {
+  const response = await fetchWithAuth(endpoint, options, false);
 
   if (response.status === 204) {
     return {} as T;
@@ -93,4 +110,50 @@ export async function apiClient<T>(
   }
 
   return data as T;
+}
+
+export async function apiUpload<T>(
+  endpoint: string,
+  formData: FormData
+): Promise<T> {
+  const response = await fetchWithAuth(
+    endpoint,
+    { method: "POST", body: formData },
+    true
+  );
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const errorResponse = data as ApiErrorResponse;
+    const error = new Error(
+      errorResponse.error?.message || `Upload failed with status ${response.status}`
+    ) as Error & { code?: string; details?: unknown; status: number };
+    error.code = errorResponse.error?.code || "UNKNOWN_ERROR";
+    error.details = errorResponse.error?.details;
+    error.status = response.status;
+    throw error;
+  }
+
+  return data as T;
+}
+
+export async function apiDownload(endpoint: string, filename: string): Promise<void> {
+  const response = await fetchWithAuth(endpoint, { method: "GET" }, true);
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    const errorResponse = data as ApiErrorResponse;
+    throw new Error(
+      errorResponse.error?.message || `Download failed with status ${response.status}`
+    );
+  }
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = objectUrl;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(objectUrl);
 }
